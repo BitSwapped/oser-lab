@@ -1,7 +1,7 @@
 NAME    = say
 
 CC      = cc
-CFLAGS  = -Wall -Wextra -Werror -std=c11 -g
+CFLAGS  = -Wall -Wextra -Werror -std=c17 -g
 
 SRC_DIR = src
 OBJ_DIR = obj
@@ -31,6 +31,9 @@ $(BIN_DIR):
 run: all
 	@./$(EXEC)
 
+test:
+	@./tests/run.sh
+
 watch:
 	find $(SRC_DIR) -type f | entr -c make run
 
@@ -41,4 +44,4 @@ clean:
 -include $(DEPS)
 
 
-.PHONY: all run watch clean
+.PHONY: all run test watch clean
